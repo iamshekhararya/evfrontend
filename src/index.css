@@ -1,0 +1,85 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app: 243 239 252;
+  --panel: 255 255 255;
+  --panel2: 247 244 255;
+  --ink: 27 18 51;
+  --mute: 111 103 136;
+  --line: 230 222 247;
+  color-scheme: light;
+}
+.dark {
+  --app: 12 9 24;
+  --panel: 21 16 42;
+  --panel2: 28 22 56;
+  --ink: 241 236 255;
+  --mute: 155 146 189;
+  --line: 42 34 72;
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    @apply bg-app font-sans text-sm text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(124 58 237 / 0.18), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 0%, rgb(236 72 153 / 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { @apply font-display; }
+  ::selection { background: rgb(124 58 237 / 0.35); }
+  :focus-visible { @apply outline-none ring-2 ring-purple-500/70; }
+  select option { color: #1b1233; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgb(124 58 237 / 0.3); border-radius: 99px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+} */
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app: 246 245 250;
+  --panel: 255 255 255;
+  --panel2: 244 242 250;
+  --ink: 27 18 51;
+  --mute: 111 103 136;
+  --line: 227 224 236;
+  color-scheme: light;
+}
+.dark {
+  --app: 16 14 24;
+  --panel: 25 22 36;
+  --panel2: 33 29 47;
+  --ink: 241 236 255;
+  --mute: 155 146 189;
+  --line: 51 46 69;
+  color-scheme: dark;
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    @apply bg-app font-sans text-sm text-ink antialiased;
+  }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  table, .tnum { font-variant-numeric: tabular-nums; }
+  ::selection { background: rgb(124 58 237 / 0.35); }
+  :focus-visible { @apply outline-none ring-2 ring-purple-500/70; }
+  select option { color: #1b1233; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgb(124 58 237 / 0.3); border-radius: 99px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
