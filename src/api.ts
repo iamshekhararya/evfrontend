@@ -6,13 +6,16 @@ let onUnauthorized: () => void = () => {}
 export const setCreds = (email?: string, password?: string) => { creds = email ? { email, password: password ?? '' } : null }
 export const setUnauthorizedHandler = (fn: () => void) => { onUnauthorized = fn }
 
+// Backend URL (Render). Set VITE_API_URL in Vercel; empty = same origin (local dev proxy).
+const BASE = ((import.meta as any).env.VITE_API_URL || '').replace(/\/+$/, '')
+
 const basic = () => 'Basic ' + btoa(unescape(encodeURIComponent(`${creds!.email}:${creds!.password}`)))
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   if (creds) headers.Authorization = basic()
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  const res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+  const res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
   if (res.status === 401) { onUnauthorized(); throw new Error('Invalid email or password') }
   const text = await res.text()
   let data: any = null
